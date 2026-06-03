@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jonnel & Emalie — Wedding Invitation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===================== PETAL CANVAS ===================== -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- ===================== LOADING SCREEN ===================== -->
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-inner">
+        <div class="loading-ornament top"></div>
+        <p class="loading-subtitle">You are cordially invited to celebrate</p>
+        <h1 class="loading-names">Jonnel &amp; Emalie</h1>
+        <p class="loading-subtitle">their wedding celebration</p>
+        <div class="loading-ornament bottom"></div>
+        <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- ===================== ENVELOPE SCREEN ===================== -->
+    <section id="envelopeScreen" class="envelope-screen hidden">
+      <!-- Decorative background flowers -->
+      <div class="bg-floral tl"></div>
+      <div class="bg-floral tr"></div>
+      <div class="bg-floral bl"></div>
+      <div class="bg-floral br"></div>
+
+      <div class="env-wrapper" id="envelopeWrapper">
+        <!-- SVG Envelope -->
+        <div
+          class="envelope-container"
+          id="envelopeContainer"
+          onclick="openEnvelope()"
+        >
+          <svg
+            class="envelope-svg"
+            id="envelopeSVG"
+            viewBox="0 0 420 280"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Envelope body -->
+            <rect
+              x="0"
+              y="30"
+              width="420"
+              height="250"
+              rx="8"
+              ry="8"
+              fill="#fdf6e3"
+              stroke="#D4AF37"
+              stroke-width="2"
+            />
+            <!-- Back flap (bottom triangle) -->
+            <polygon
+              points="0,280 210,160 420,280"
+              fill="#f0e6c8"
+              stroke="#D4AF37"
+              stroke-width="1.5"
+            />
+            <!-- Left flap -->
+            <polygon
+              points="0,30 0,280 190,160"
+              fill="#f5edd5"
+              stroke="#D4AF37"
+              stroke-width="1"
+            />
+            <!-- Right flap -->
+            <polygon
+              points="420,30 420,280 230,160"
+              fill="#f5edd5"
+              stroke="#D4AF37"
+              stroke-width="1"
+            />
+            <!-- Front top flap (opens) -->
+            <polygon
+              id="envFlap"
+              points="0,30 420,30 210,160"
+              fill="#faebd7"
+              stroke="#D4AF37"
+              stroke-width="1.5"
+              style="transform-origin: 210px 30px; transform: rotateX(0deg)"
+            />
+            <!-- Gold border line -->
+            <rect
+              x="4"
+              y="34"
+              width="412"
+              height="242"
+              rx="6"
+              ry="6"
+              fill="none"
+              stroke="#D4AF37"
+              stroke-width="0.8"
+              stroke-dasharray="4 3"
+              opacity="0.6"
+            />
+          </svg>
+
+          <!-- Wax seal -->
+          <div class="wax-seal" id="waxSeal">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="36" fill="#C9A227" />
+              <circle cx="40" cy="40" r="30" fill="#D4AF37" />
+              <circle
+                cx="40"
+                cy="40"
+                r="26"
+                fill="none"
+                stroke="#B8860B"
+                stroke-width="1.2"
+              />
+              <text
+                x="40"
+                y="38"
+                text-anchor="middle"
+                font-family="Great Vibes"
+                font-size="15"
+                fill="#7B5A00"
+              >
+                J
+              </text>
+              <text
+                x="40"
+                y="54"
+                text-anchor="middle"
+                font-family="Great Vibes"
+                font-size="15"
+                fill="#7B5A00"
+              >
+                &amp;E
+              </text>
+            </svg>
+          </div>
+
+          <!-- Letter inside envelope (slides up on open) -->
+          <div class="letter" id="letter">
+            <p class="letter-line script">Jonnel &amp; Emalie</p>
+            <p class="letter-line serif">Together, forever.</p>
+          </div>
+        </div>
+        <!-- /envelope-container -->
+
+        <div class="env-cta" id="envCta">
+          <span class="env-cta-line"></span>
+          <p>Tap the Envelope to Open Your Invitation</p>
+          <span class="env-cta-line"></span>
+        </div>
+      </div>
+      <!-- /env-wrapper -->
+    </section>
+
+    <!-- ===================== WELCOME MESSAGE ===================== -->
+    <div id="welcomeOverlay" class="welcome-overlay hidden">
+      <div class="welcome-inner">
+        <p class="welcome-top serif-italic">Together with their families,</p>
+        <h2 class="welcome-names script">Jonnel &amp; Emalie</h2>
+        <p class="welcome-bottom serif">
+          request the honor of your presence<br />at their wedding celebration.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================== MAIN WEBSITE ===================== -->
+    <main id="mainSite" class="hidden">
+      <!-- NAV -->
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-logo script">J &amp; E</div>
+        <ul class="nav-links">
+          <li><a href="#invitation">Invitation</a></li>
+          <li><a href="#countdown">Countdown</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#rsvp">RSVP</a></li>
+        </ul>
+        <button class="nav-menu-btn" id="navMenuBtn" aria-label="Menu">
+          &#9776;
+        </button>
+      </nav>
+
+      <!-- MOBILE NAV DRAWER -->
+      <div class="mobile-nav hidden" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">&#10005;</button>
+        <ul>
+          <li>
+            <a href="#invitation" onclick="closeMobileNav()">Invitation</a>
+          </li>
+          <li><a href="#countdown" onclick="closeMobileNav()">Countdown</a></li>
+          <li><a href="#story" onclick="closeMobileNav()">Our Story</a></li>
+          <li><a href="#gallery" onclick="closeMobileNav()">Gallery</a></li>
+          <li><a href="#rsvp" onclick="closeMobileNav()">RSVP</a></li>
+        </ul>
+      </div>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-deco tl"></div>
+        <div class="hero-deco br"></div>
+        <div class="hero-content reveal">
+          <p class="hero-pre serif-italic">We are getting married</p>
+          <h1 class="hero-names script">Jonnel &amp; Emalie</h1>
+          <div class="hero-divider">
+            <span></span
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M12 2 C8 2 4 6 4 10 C4 16 12 22 12 22 C12 22 20 16 20 10 C20 6 16 2 12 2Z"
+                fill="#D4AF37"
+              /></svg
+            ><span></span>
+          </div>
+          <p class="hero-date serif">June 17, 2026 &nbsp;·&nbsp; Wednesday</p>
+          <p class="hero-venue serif-italic">
+            PECC Church, Lucena, Prosperidad, Agusan del Sur
+          </p>
+          <a href="#invitation" class="hero-btn">View Invitation</a>
+        </div>
+      </section>
+
+      <!-- INVITATION SECTION -->
+      <section class="invitation-section reveal" id="invitation">
+        <div class="section-header">
+          <p class="section-pre serif-italic">You are cordially invited</p>
+          <h2 class="section-title script">The Invitation</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="invitation-card-wrap">
+          <div class="invitation-card">
+            <!-- Replace src with your actual file once added to assets/ -->
+            <img
+              src="assets/invitation.jpg"
+              onerror="
+                this.style.display = 'none';
+                document.getElementById('invPlaceholder').style.display =
+                  'flex';
+              "
+              alt="Jonnel & Emalie Wedding Invitation"
+            />
+            <div class="inv-placeholder" id="invPlaceholder">
+              <div class="inv-placeholder-inner">
+                <p class="script" style="font-size: 2.2rem; color: #d4af37">
+                  Jonnel &amp; Emalie
+                </p>
+                <p class="serif" style="margin-top: 0.5rem; color: #2e2ecf">
+                  Place your invitation image at<br /><code
+                    >assets/invitation.jpg</code
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="invitation-details reveal">
+          <h3 class="detail-names script">Jonnel &amp; Emalie</h3>
+          <div class="detail-row">
+            <div class="detail-icon">📅</div>
+            <div>
+              <p class="detail-label serif-italic">Date</p>
+              <p class="detail-value serif">June 17, 2026</p>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">⏰</div>
+            <div>
+              <p class="detail-label serif-italic">Time</p>
+              <p class="detail-value serif">Wednesday at 09:00 AM</p>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">⛪</div>
+            <div>
+              <p class="detail-label serif-italic">Ceremony</p>
+              <p class="detail-value serif">
+                PECC Church<br />Lucena, Prosperidad<br />Agusan del Sur
+              </p>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">🥂</div>
+            <div>
+              <p class="detail-label serif-italic">Reception</p>
+              <p class="detail-value serif">
+                To follow at<br />Honor's Residence
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTDOWN SECTION -->
+      <section class="countdown-section reveal" id="countdown">
+        <div class="countdown-bg-deco"></div>
+        <div class="section-header light">
+          <p class="section-pre serif-italic">Counting down to</p>
+          <h2 class="section-title script">Our Special Day</h2>
+          <div class="section-divider light"></div>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-card">
+            <span class="cd-number" id="cdDays">00</span>
+            <span class="cd-label serif">Days</span>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="countdown-card">
+            <span class="cd-number" id="cdHours">00</span>
+            <span class="cd-label serif">Hours</span>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="countdown-card">
+            <span class="cd-number" id="cdMinutes">00</span>
+            <span class="cd-label serif">Minutes</span>
+          </div>
+          <div class="cd-sep">:</div>
+          <div class="countdown-card">
+            <span class="cd-number" id="cdSeconds">00</span>
+            <span class="cd-label serif">Seconds</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <p class="script footer-names">Jonnel &amp; Emalie</p>
+        <p class="serif footer-date">June 17, 2026</p>
+        <p class="serif footer-copy">
+          Made with ♥ &nbsp;·&nbsp; See you at the celebration
+        </p>
+      </footer>
+    </main>
+    <!-- /mainSite -->
+
+    <!-- ===================== MUSIC BUTTON ===================== -->
+    <button
+      class="music-fab"
+      id="musicFab"
+      onclick="toggleMusicModal()"
+      title="Wedding Playlist"
+    >
+      <span class="music-fab-icon">🎵</span>
+      <span class="music-fab-label">Playlist</span>
+    </button>
+
+    <!-- ===================== MUSIC MODAL ===================== -->
+    <div class="music-modal hidden" id="musicModal">
+      <div class="music-modal-header">
+        <h3 class="script" style="font-size: 1.5rem; color: #fff">
+          Wedding Playlist
+        </h3>
+        <div class="music-modal-actions">
+          <button onclick="minimizeMusicModal()" title="Minimize">
+            &#8722;
+          </button>
+          <button onclick="closeMusicModal()" title="Close">&#10005;</button>
+        </div>
+      </div>
+      <div class="music-modal-body" id="musicModalBody">
+        <ul class="playlist">
+          <li class="playlist-item" onclick="playTrack(0, this)">
+            <span class="pl-num">01</span>
+            <div class="pl-info">
+              <p class="pl-title serif">Perfect</p>
+              <p class="pl-artist serif-italic">Ed Sheeran</p>
+            </div>
+            <span class="pl-play">▶</span>
+          </li>
+          <li class="playlist-item" onclick="playTrack(1, this)">
+            <span class="pl-num">02</span>
+            <div class="pl-info">
+              <p class="pl-title serif">A Thousand Years</p>
+              <p class="pl-artist serif-italic">Christina Perri</p>
+            </div>
+            <span class="pl-play">▶</span>
+          </li>
+          <li class="playlist-item" onclick="playTrack(2, this)">
+            <span class="pl-num">03</span>
+            <div class="pl-info">
+              <p class="pl-title serif">Can't Help Falling In Love</p>
+              <p class="pl-artist serif-italic">Elvis Presley</p>
+            </div>
+            <span class="pl-play">▶</span>
+          </li>
+          <li class="playlist-item" onclick="playTrack(3, this)">
+            <span class="pl-num">04</span>
+            <div class="pl-info">
+              <p class="pl-title serif">Beautiful In White</p>
+              <p class="pl-artist serif-italic">Shane Filan</p>
+            </div>
+            <span class="pl-play">▶</span>
+          </li>
+          <li class="playlist-item" onclick="playTrack(4, this)">
+            <span class="pl-num">05</span>
+            <div class="pl-info">
+              <p class="pl-title serif">All of Me</p>
+              <p class="pl-artist serif-italic">John Legend</p>
+            </div>
+            <span class="pl-play">▶</span>
+          </li>
+        </ul>
+        <div class="yt-player-wrap" id="ytPlayerWrap">
+          <iframe
+            id="ytFrame"
+            width="100%"
+            height="160"
+            src=""
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

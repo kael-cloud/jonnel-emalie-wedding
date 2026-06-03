@@ -1,0 +1,7 @@
+Place your wedding/couple photos here.
+Supported formats: .jpg, .jpeg, .png, .webp
+
+After adding photos, update script.js (galleryImages array)
+or add <img> tags directly in index.html inside the gallery-grid div.
+
+This placeholder file can be deleted once you add your photos.
